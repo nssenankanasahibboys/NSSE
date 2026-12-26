@@ -44,9 +44,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="relative max-w-7xl mx-auto">
         {/* Clean Centered Apple.com Editorial Opening */}
         <div className="max-w-3xl mx-auto text-center">
-          <motion.h1
+          <motion.p
             {...fadeUp(0)}
-            className="font-display font-bold tracking-[-0.04em] text-[#1C563B] text-[clamp(2.8rem,7vw,5.25rem)] leading-[1.01] [text-wrap:balance]"
+            className="text-[13px] sm:text-sm font-semibold tracking-[0.02em] text-[#1D6F45]"
+          >
+            Limited Seats · Limited Time · Zero Tuition Fee · No Hidden Charges
+          </motion.p>
+
+          <motion.h1
+            {...fadeUp(0.06)}
+            className="mt-4 font-display font-bold tracking-[-0.04em] text-[#1C563B] text-[clamp(2.8rem,7vw,5.25rem)] leading-[1.01] [text-wrap:balance]"
           >
             Admission Open
           </motion.h1>
