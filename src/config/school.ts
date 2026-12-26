@@ -23,7 +23,7 @@ export interface CampusPhoto {
 export const CAMPUS_GALLERY: CampusPhoto[] = [
   {
     id: 'campus-hero',
-    src: '/assets/aistudio/campus_hero_cropped.jpg',
+    src: '/assets/aistudio/campus_front_centered.jpg',
     alt: 'Campus building exterior of Nawaz Sharif School of Eminence, Nankana Sahib',
     kicker: 'Free Education · Limited Seats & Time',
     caption: 'Nawaz Sharif School of Eminence, Nankana Sahib',

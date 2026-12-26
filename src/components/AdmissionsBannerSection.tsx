@@ -43,7 +43,7 @@ export const AdmissionsBannerSection: React.FC<AdmissionsBannerSectionProps> = (
               onClick={onNavigateContact}
               whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
               transition={APPLE_SPRING}
-              className="group inline-flex items-center justify-center gap-2 min-h-[52px] px-9 py-3.5 rounded-full bg-white hover:bg-[#F5F7F5] text-[#1C563B] text-[15px] font-semibold tracking-[-0.01em] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
+              className="group inline-flex items-center justify-center gap-2 min-h-[52px] px-9 py-3.5 rounded-full bg-[#C2DA5E] hover:bg-[#ACCE4A] text-[#1C563B] text-[15px] font-semibold tracking-[-0.01em] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>Register Now</span>
               <ArrowRight

@@ -20,13 +20,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ ctaButtonRef }) 
       <div className="max-w-7xl mx-auto">
         <Reveal>
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.1em] uppercase text-[#1D6F45]">
+            <p className="text-xs font-semibold tracking-[0.1em] uppercase text-[#609342]">
               Contact &amp; Admission
             </p>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-[#111813] leading-[1.09] [text-wrap:balance]">
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-[#1C563B] leading-[1.09] [text-wrap:balance]">
               Let&apos;s Start a Conversation.
             </h2>
-            <p className="mt-4 text-[16px] sm:text-[17px] text-[#111813]/68 leading-[1.65]">
+            <p className="mt-4 text-[16px] sm:text-[17px] text-[#15241C]/68 leading-[1.65]">
               Have questions about admission? Our team is here to help. Contact us to learn more
               about the admission process and available opportunities.
             </p>
@@ -36,15 +36,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ ctaButtonRef }) 
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-stretch">
           {/* Left Column: Clean Pearl Contact Hub with Maps & Social Channels */}
           <Reveal delay={0.05} scale={0.985} className="lg:col-span-6 flex">
-            <div className="w-full rounded-[28px] bg-[#F5F7F5] border border-[#111813]/7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+            <div className="w-full rounded-[28px] bg-[#F4F7F0] border border-[#15241C]/7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
               <div>
-                <h3 className="font-display text-2xl font-bold tracking-[-0.025em] text-[#111813]">
+                <h3 className="font-display text-2xl font-bold tracking-[-0.025em] text-[#15241C]">
                   Nawaz Sharif School of Eminence (NSSE)
                 </h3>
                 <p className="mt-1 text-sm text-[#1D6F45] font-medium">Nankana Sahib, Pakistan</p>
               </div>
 
-              <div className="divide-y divide-[#111813]/10 border-y border-[#111813]/10">
+              <div className="divide-y divide-[#15241C]/10 border-y border-[#15241C]/10">
                 <div className="py-5 flex items-start gap-4">
                   <MapPin
                     className="w-5 h-5 text-[#1D6F45] mt-0.5 shrink-0"
@@ -52,10 +52,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ ctaButtonRef }) 
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#111813]/52">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#15241C]/52">
                       Campus Location
                     </p>
-                    <p className="mt-1 text-[15px] font-medium text-[#111813]">
+                    <p className="mt-1 text-[15px] font-medium text-[#15241C]">
                       {SCHOOL_LINKS.address}
                     </p>
                   </div>
@@ -68,12 +68,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ ctaButtonRef }) 
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#111813]/52">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#15241C]/52">
                       Phone Number
                     </p>
                     <a
                       href={SCHOOL_LINKS.phoneHref}
-                      className="mt-1 inline-block text-base font-medium tabular-nums text-[#111813] hover:text-[#1D6F45] transition-colors"
+                      className="mt-1 inline-block text-base font-medium tabular-nums text-[#15241C] hover:text-[#1D6F45] transition-colors"
                     >
                       {SCHOOL_LINKS.phoneDisplay}
                     </a>
@@ -87,12 +87,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ ctaButtonRef }) 
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#111813]/52">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#15241C]/52">
                       Email Address
                     </p>
                     <a
                       href={SCHOOL_LINKS.emailHref}
-                      className="mt-1 inline-block text-[15px] sm:text-base font-medium text-[#111813] hover:text-[#1D6F45] transition-colors break-all"
+                      className="mt-1 inline-block text-[15px] sm:text-base font-medium text-[#15241C] hover:text-[#1D6F45] transition-colors break-all"
                     >
                       {SCHOOL_LINKS.emailDisplay}
                     </a>
@@ -110,10 +110,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ ctaButtonRef }) 
                   className="apple-bento-card group flex items-center justify-between gap-4 rounded-2xl bg-white px-5 py-4"
                 >
                   <div>
-                    <p className="text-sm font-semibold text-[#111813] group-hover:text-[#1D6F45] transition-colors">
+                    <p className="text-sm font-semibold text-[#15241C] group-hover:text-[#1D6F45] transition-colors">
                       Open Campus Location in Maps
                     </p>
-                    <p className="mt-0.5 text-xs text-[#111813]/58">
+                    <p className="mt-0.5 text-xs text-[#15241C]/58">
                       {SCHOOL_LINKS.plusCode}
                     </p>
                   </div>
@@ -134,14 +134,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ ctaButtonRef }) 
                     className="apple-bento-card group flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3.5"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#F5F7F5] text-[#1D6F45] shrink-0 transition-colors group-hover:bg-[#1D6F45] group-hover:text-white">
+                      <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#F4F7F0] text-[#1D6F45] shrink-0 transition-colors group-hover:bg-[#1D6F45] group-hover:text-white">
                         <InstagramIcon className="w-4 h-4" />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#111813] group-hover:text-[#1D6F45] transition-colors">
+                        <p className="text-sm font-semibold text-[#15241C] group-hover:text-[#1D6F45] transition-colors">
                           Instagram
                         </p>
-                        <p className="text-[11.5px] text-[#111813]/56 truncate">
+                        <p className="text-[11.5px] text-[#15241C]/56 truncate">
                           @nsse.nankana.sahib_boys
                         </p>
                       </div>
@@ -162,14 +162,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ ctaButtonRef }) 
                     className="apple-bento-card group flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3.5"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#F5F7F5] text-[#1D6F45] shrink-0 transition-colors group-hover:bg-[#1D6F45] group-hover:text-white">
+                      <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#F4F7F0] text-[#1D6F45] shrink-0 transition-colors group-hover:bg-[#1D6F45] group-hover:text-white">
                         <FacebookIcon className="w-4 h-4" />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#111813] group-hover:text-[#1D6F45] transition-colors">
+                        <p className="text-sm font-semibold text-[#15241C] group-hover:text-[#1D6F45] transition-colors">
                           Facebook
                         </p>
-                        <p className="text-[11.5px] text-[#111813]/56 truncate">
+                        <p className="text-[11.5px] text-[#15241C]/56 truncate">
                           Official Campus Page
                         </p>
                       </div>
@@ -212,7 +212,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ ctaButtonRef }) 
                   rel="noopener noreferrer"
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
                   transition={APPLE_SPRING}
-                  className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 min-h-[52px] px-8 py-3.5 rounded-full bg-white hover:bg-[#F5F7F5] text-[#1C563B] text-[15px] font-semibold tracking-[-0.01em] transition-colors duration-200 whitespace-nowrap"
+                  className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 min-h-[52px] px-8 py-3.5 rounded-full bg-[#C2DA5E] hover:bg-[#ACCE4A] text-[#1C563B] text-[15px] font-semibold tracking-[-0.01em] transition-colors duration-200 whitespace-nowrap"
                 >
                   <span>Online Registration Form</span>
                   <ExternalLink

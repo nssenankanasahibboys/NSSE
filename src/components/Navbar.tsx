@@ -104,7 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateContact }) => {
             aria-label="Nawaz Sharif School of Eminence Home"
           >
             <NsseLogo className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" />
-            <span className="font-display font-semibold tracking-[-0.02em] text-[#111813] text-[13px] min-[400px]:text-sm sm:text-[15.5px] truncate transition-colors duration-200 group-hover:text-[#1D6F45]">
+            <span className="font-display font-semibold tracking-[-0.02em] text-[#15241C] text-[13px] min-[400px]:text-sm sm:text-[15.5px] truncate transition-colors duration-200 group-hover:text-[#1D6F45]">
               Nawaz Sharif School of Eminence
             </span>
           </a>
@@ -121,7 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateContact }) => {
                   className={`relative py-1.5 text-[14px] font-medium transition-colors duration-200 whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'text-[#1D6F45]'
-                      : 'text-[#111813]/70 hover:text-[#111813]'
+                      : 'text-[#15241C]/70 hover:text-[#15241C]'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -160,7 +160,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateContact }) => {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-[#111813] hover:bg-[#111813]/5 transition-colors cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-[#15241C] hover:bg-[#15241C]/5 transition-colors cursor-pointer"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {mobileMenuOpen ? (
@@ -214,14 +214,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateContact }) => {
                     className={`flex items-center min-h-[44px] px-4 rounded-xl text-[15px] font-medium transition-colors ${
                       isActive
                         ? 'bg-[#1D6F45]/8 text-[#1D6F45]'
-                        : 'text-[#111813] hover:bg-[#111813]/4 hover:text-[#1D6F45]'
+                        : 'text-[#15241C] hover:bg-[#15241C]/4 hover:text-[#1D6F45]'
                     }`}
                   >
                     {item.label}
                   </motion.a>
                 );
               })}
-              <div className="pt-2 mt-1 border-t border-[#111813]/8 sm:hidden">
+              <div className="pt-2 mt-1 border-t border-[#15241C]/8 sm:hidden">
                 <button
                   type="button"
                   onClick={handleContactButton}

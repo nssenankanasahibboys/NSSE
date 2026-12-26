@@ -10,14 +10,15 @@
   --color-nsse-lime: #ACCE4A;
   --color-nsse-chartreuse: #C2DA5E;
   --color-nsse-white: #FFFFFF;
-  --color-nsse-pearl: #F5F7F5;
-  --color-nsse-ink: #111813;
+  --color-nsse-pearl: #F4F7F0;
+  --color-nsse-sage: #E6EEE1;
+  --color-nsse-ink: #15241C;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: #111813;
+    color: #15241C;
     background-color: #FFFFFF;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -42,31 +43,31 @@
 
 /* Crisp daylight Apple Liquid Glass navbar */
 .apple-glass-nav {
-  background: rgba(255, 255, 255, 0.80);
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid rgba(17, 24, 19, 0.08);
+  border: 1px solid rgba(28, 86, 59, 0.10);
   box-shadow:
-    0 8px 30px -12px rgba(17, 24, 19, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 8px 30px -14px rgba(28, 86, 59, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
 .apple-glass-nav-scrolled {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(26px) saturate(190%);
   -webkit-backdrop-filter: blur(26px) saturate(190%);
-  border: 1px solid rgba(17, 24, 19, 0.10);
+  border: 1px solid rgba(28, 86, 59, 0.14);
   box-shadow:
-    0 12px 32px -12px rgba(17, 24, 19, 0.11),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 12px 32px -14px rgba(28, 86, 59, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
 /* Refined daylight card elevation */
 .apple-photo-frame {
-  border: 1px solid rgba(17, 24, 19, 0.08);
+  border: 1px solid rgba(28, 86, 59, 0.10);
   box-shadow:
-    0 24px 60px -24px rgba(17, 24, 19, 0.12),
-    0 4px 14px -4px rgba(17, 24, 19, 0.05);
+    0 24px 56px -26px rgba(28, 86, 59, 0.14),
+    0 4px 14px -4px rgba(28, 86, 59, 0.06);
   transition:
     box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -74,15 +75,15 @@
 
 @media (hover: hover) and (pointer: fine) {
   .apple-photo-frame:hover {
-    border-color: rgba(29, 111, 69, 0.22);
+    border-color: rgba(96, 147, 66, 0.38);
     box-shadow:
-      0 30px 68px -26px rgba(17, 24, 19, 0.16),
-      0 8px 20px -6px rgba(17, 24, 19, 0.06);
+      0 28px 64px -26px rgba(28, 86, 59, 0.18),
+      0 8px 20px -6px rgba(28, 86, 59, 0.08);
   }
 }
 
 .apple-bento-card {
-  border: 1px solid rgba(17, 24, 19, 0.07);
+  border: 1px solid rgba(28, 86, 59, 0.09);
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -92,8 +93,8 @@
 @media (hover: hover) and (pointer: fine) {
   .apple-bento-card:hover {
     transform: translateY(-2px);
-    border-color: rgba(29, 111, 69, 0.20);
-    box-shadow: 0 20px 42px -22px rgba(17, 24, 19, 0.14);
+    border-color: rgba(96, 147, 66, 0.36);
+    box-shadow: 0 20px 42px -22px rgba(28, 86, 59, 0.16);
   }
 }
 

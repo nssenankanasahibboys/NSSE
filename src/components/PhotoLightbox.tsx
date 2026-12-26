@@ -127,12 +127,12 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
               />
             </div>
 
-            <div className="w-full max-w-xl px-5 py-3.5 rounded-2xl bg-white shadow-xl border border-[#111813]/8 flex flex-wrap items-center justify-between gap-3">
+            <div className="w-full max-w-xl px-5 py-3.5 rounded-2xl bg-white shadow-xl border border-[#15241C]/8 flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-[11px] font-semibold tracking-[0.09em] uppercase text-[#1D6F45]">
                   {current.kicker}
                 </p>
-                <p className="mt-0.5 text-sm sm:text-[15px] font-medium text-[#111813]">
+                <p className="mt-0.5 text-sm sm:text-[15px] font-medium text-[#15241C]">
                   {current.caption}
                 </p>
               </div>
@@ -142,18 +142,18 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous photo"
-                  className="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#F5F7F5] text-[#111813] active:scale-95 cursor-pointer"
+                  className="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#F4F7F0] text-[#15241C] active:scale-95 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
-                <span className="text-xs font-medium tabular-nums text-[#111813]/60 px-1">
+                <span className="text-xs font-medium tabular-nums text-[#15241C]/60 px-1">
                   0{activeIndex + 1} / 0{photos.length}
                 </span>
                 <button
                   type="button"
                   onClick={handleNext}
                   aria-label="Next photo"
-                  className="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#F5F7F5] text-[#111813] active:scale-95 cursor-pointer"
+                  className="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#F4F7F0] text-[#15241C] active:scale-95 cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
