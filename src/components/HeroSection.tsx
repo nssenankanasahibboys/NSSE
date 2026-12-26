@@ -1,130 +1,202 @@
-import React from 'react';
-import { ArrowDownRight, ArrowRight, ArrowUpRight } from 'lucide-react';
+import React, { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { ArrowRight, ArrowUpRight, Maximize2 } from 'lucide-react';
+import { CAMPUS_GALLERY, SCHOOL_LINKS } from '../config/school';
 import { ResilientImage } from './ResilientImage';
-import { Reveal } from './Reveal';
-
-const ADMISSION_FORM_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSeiW5kkC2Q87Q4SDHfeqk23oJsKS7fFzePM_QJSHI97_9dzTw/viewform?usp=dialog';
+import { FacebookIcon, InstagramIcon } from './SocialIcons';
+import { APPLE_EASE, APPLE_SPRING } from './Reveal';
 
 interface HeroSectionProps {
   onNavigateContact: () => void;
+  onOpenPhoto: (index: number) => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateContact }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  onNavigateContact,
+  onOpenPhoto,
+}) => {
+  const prefersReducedMotion = useReducedMotion();
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const heroPhoto = CAMPUS_GALLERY[0];
+
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const stageScale = useTransform(scrollYProgress, [0, 0.45, 1], [0.96, 1, 1.015]);
+  const imageY = useTransform(scrollYProgress, [0, 1], [-14, 14]);
+
+  const fadeUp = (delay: number) =>
+    prefersReducedMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 14 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.6, delay, ease: APPLE_EASE },
+        };
+
   return (
     <section
       id="home"
-      className="relative pt-24 sm:pt-28 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#F8FAF7]"
+      className="relative overflow-x-clip bg-white pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8"
     >
-      {/* Subtle architectural background tone */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-gradient-to-b from-[#EDF4EC]/80 via-[#F8FAF7] to-transparent"
-      />
-
       <div className="relative max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Editorial Column */}
-          <div className="lg:col-span-6 flex flex-col justify-center py-2 sm:py-4">
-            {/* Layered NSSE Emerald Liquid Glass Admission Frame */}
-            <div className="relative w-full max-w-xl overflow-hidden rounded-2xl bg-[#00552B] border border-[#003D1F]/30 px-6 py-5 sm:px-7 sm:py-6 shadow-[0_20px_44px_-18px_rgba(0,61,31,0.42),inset_0_1px_0_rgba(255,255,255,0.22)]">
-              <div
+        {/* Clean Centered Apple.com Editorial Opening */}
+        <div className="max-w-3xl mx-auto text-center">
+          <motion.p
+            {...fadeUp(0)}
+            className="text-[13px] sm:text-sm font-semibold tracking-[0.02em] text-[#1D6F45]"
+          >
+            Limited Seats · Limited Time · Zero Tuition Fee · No Hidden Charges
+          </motion.p>
+
+          <motion.h1
+            {...fadeUp(0.06)}
+            className="mt-4 font-display font-bold tracking-[-0.04em] text-[#111813] text-[clamp(2.8rem,7vw,5.25rem)] leading-[1.01] [text-wrap:balance]"
+          >
+            Admission Open
+          </motion.h1>
+
+          <motion.p
+            {...fadeUp(0.12)}
+            className="mt-5 font-display text-xl sm:text-[1.6rem] font-medium tracking-[-0.02em] text-[#111813]/85 leading-snug [text-wrap:balance]"
+          >
+            Give Your Child the Opportunity to Shine.
+          </motion.p>
+
+          <motion.p
+            {...fadeUp(0.17)}
+            className="mt-3 text-[15.5px] sm:text-[17px] text-[#111813]/65 leading-[1.6] max-w-2xl mx-auto"
+          >
+            Free quality education at Nawaz Sharif School of Eminence, Nankana Sahib — building a
+            brighter future through equal opportunities and a learning environment where every child
+            matters.
+          </motion.p>
+
+          {/* Crisp Primary & Secondary Pill CTAs (classic Apple.com proportion) */}
+          <motion.div
+            {...fadeUp(0.22)}
+            className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5"
+          >
+            <motion.a
+              href={SCHOOL_LINKS.admissionForm}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+              transition={APPLE_SPRING}
+              className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 min-h-[50px] px-8 py-3 rounded-full bg-[#1D6F45] hover:bg-[#1C563B] text-white text-[15px] font-semibold tracking-[-0.01em] transition-colors duration-200 whitespace-nowrap"
+            >
+              <span>Register Now</span>
+              <ArrowUpRight
+                className="w-4 h-4 shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                strokeWidth={2}
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_#006B35_0%,_transparent_65%)] opacity-90"
               />
-              <div
+            </motion.a>
+
+            <motion.button
+              type="button"
+              onClick={onNavigateContact}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+              transition={APPLE_SPRING}
+              className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 min-h-[50px] px-7 py-3 rounded-full bg-[#F5F7F5] hover:bg-[#EBF0EB] text-[#111813] border border-[#111813]/10 text-[15px] font-medium tracking-[-0.01em] transition-colors duration-200 cursor-pointer whitespace-nowrap"
+            >
+              <span>Contact Us</span>
+              <ArrowRight
+                className="w-4 h-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5"
+                strokeWidth={1.8}
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,_rgba(140,203,32,0.14),_transparent_55%)]"
               />
-              <div className="relative">
-                <h1 className="font-display font-semibold tracking-[-0.015em] text-white text-[clamp(2.2rem,3.9vw,3.3rem)] leading-[1.06] [text-wrap:balance]">
-                  Admission Open
-                </h1>
-                <div className="mt-4 pt-3.5 border-t border-white/15 space-y-1.5">
-                  <p className="font-sans text-sm sm:text-[15px] font-semibold tracking-[0.02em] text-[#8CCB20]">
-                    Limited Seats · Limited Time
-                  </p>
-                  <p className="font-sans text-[13px] sm:text-sm font-medium text-white/90 leading-relaxed">
-                    Zero Tuition Fee · No Hidden Charges · Free Education
-                  </p>
-                </div>
-              </div>
-            </div>
+            </motion.button>
+          </motion.div>
 
-            {/* Direct Google Form Registration CTA below the green box (Mobile & Desktop) */}
-            <div className="mt-4 w-full max-w-xl">
-              <a
-                href={ADMISSION_FORM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 min-h-[50px] px-7 py-3.5 rounded-xl bg-[#8CCB20] hover:bg-[#9AD82E] active:scale-[0.98] text-[#003D1F] text-[15px] font-semibold tracking-tight transition-all duration-200 shadow-[0_12px_28px_-10px_rgba(0,107,53,0.3)] whitespace-nowrap"
+          {/* Subtle Social Links */}
+          <motion.div
+            {...fadeUp(0.27)}
+            className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13.5px] font-medium text-[#111813]/62"
+          >
+            <a
+              href={SCHOOL_LINKS.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-[#1D6F45] transition-colors"
+            >
+              <InstagramIcon className="w-3.5 h-3.5 shrink-0" />
+              <span>Instagram</span>
+            </a>
+
+            <span aria-hidden="true" className="text-[#111813]/20">
+              ·
+            </span>
+
+            <a
+              href={SCHOOL_LINKS.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-[#1D6F45] transition-colors"
+            >
+              <FacebookIcon className="w-3.5 h-3.5 shrink-0" />
+              <span>Facebook</span>
+            </a>
+
+            <span aria-hidden="true" className="text-[#111813]/20">
+              ·
+            </span>
+
+            <a
+              href="#about"
+              className="hover:text-[#1D6F45] transition-colors"
+            >
+              Explore Our School
+            </a>
+          </motion.div>
+        </div>
+
+        {/* Crisp Full-Width Unobstructed Campus Stage */}
+        <div ref={stageRef} className="mt-12 sm:mt-16 max-w-6xl mx-auto">
+          <motion.div
+            style={prefersReducedMotion ? undefined : { scale: stageScale }}
+            className="apple-photo-frame group rounded-[24px] sm:rounded-[30px] overflow-hidden bg-white will-change-transform"
+          >
+            <button
+              type="button"
+              onClick={() => onOpenPhoto(0)}
+              aria-label="Open campus building photo in full-screen viewer"
+              className="relative block w-full aspect-[16/10] overflow-hidden bg-[#F5F7F5] cursor-zoom-in text-left"
+            >
+              <motion.div
+                style={prefersReducedMotion ? undefined : { y: imageY }}
+                className="w-full h-full will-change-transform"
               >
-                <span>Register Now</span>
-                <ArrowUpRight className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-              </a>
-            </div>
-
-            <p className="mt-7 font-display text-2xl sm:text-[1.65rem] font-medium text-[#202820] leading-snug max-w-xl [text-wrap:balance]">
-              Give Your Child the Opportunity to Shine.
-            </p>
-
-            <p className="mt-3.5 text-base sm:text-[17px] text-[#202820]/75 leading-relaxed max-w-xl">
-              Free quality education at Nawaz Sharif School of Eminence, Nankana Sahib — building a
-              brighter future through equal opportunities and a learning environment where every
-              child matters.
-            </p>
-
-            {/* Primary & Secondary Actions */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <button
-                type="button"
-                onClick={onNavigateContact}
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-xl bg-[#006B35] hover:bg-[#00552B] active:scale-[0.98] text-white text-[15px] font-medium tracking-tight transition-all duration-200 shadow-[0_10px_24px_-10px_rgba(0,107,53,0.45)] cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <span>Contact Us</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-              </button>
-
-              <a
-                href="#about"
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl liquid-glass text-[#202820] hover:text-[#006B35] hover:border-[#006B35]/25 active:scale-[0.98] text-[15px] font-medium tracking-tight transition-all duration-200 whitespace-nowrap shrink-0"
-              >
-                <span>Explore Our School</span>
-                <ArrowDownRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-              </a>
-            </div>
-
-            {/* Quiet Institutional Highlights Line */}
-            <div className="mt-8 pt-6 border-t border-[#202820]/10 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#202820]/70">
-              <span className="font-semibold text-[#006B35]">Free Education</span>
-              <span aria-hidden="true">·</span>
-              <span className="font-medium text-[#202820]">Nawaz Sharif School of Eminence</span>
-              <span aria-hidden="true">·</span>
-              <span>Nankana Sahib</span>
-            </div>
-          </div>
-
-          {/* Right Framed Cropped Campus Exterior Photography */}
-          <div className="lg:col-span-6">
-            <div className="rounded-3xl overflow-hidden border border-[#202820]/10 shadow-[0_24px_56px_-18px_rgba(0,45,22,0.16)] bg-white">
-              <div className="relative w-full aspect-[16/10] bg-[#EDF4EC]">
                 <ResilientImage
-                  src="/assets/aistudio/campus_hero_cropped.jpg"
-                  alt="Campus building exterior of Nawaz Sharif School of Eminence, Nankana Sahib"
+                  src={heroPhoto.src}
+                  alt={heroPhoto.alt}
                   loading="eager"
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-center scale-[1.05] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.075]"
                 />
-              </div>
-              <div className="px-5 py-3.5 sm:px-6 sm:py-4 bg-white border-t border-[#202820]/8">
-                <p className="text-xs font-semibold tracking-wider uppercase text-[#006B35]">
+              </motion.div>
+            </button>
+
+            <div className="px-5 py-4 sm:px-7 bg-white border-t border-[#111813]/7 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-[11px] font-semibold tracking-[0.08em] uppercase text-[#1D6F45]">
                   Free Education · Limited Seats &amp; Time
                 </p>
-                <p className="mt-0.5 text-sm font-medium text-[#202820] leading-snug">
-                  Nawaz Sharif School of Eminence, Nankana Sahib
+                <p className="mt-0.5 text-sm sm:text-[15px] font-medium text-[#111813]">
+                  {heroPhoto.caption}
                 </p>
               </div>
+              <button
+                type="button"
+                onClick={() => onOpenPhoto(0)}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#111813]/60 hover:text-[#1D6F45] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <Maximize2 className="w-3.5 h-3.5" strokeWidth={1.8} aria-hidden="true" />
+                <span>View Photo</span>
+              </button>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

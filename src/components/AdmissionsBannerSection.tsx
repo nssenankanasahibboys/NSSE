@@ -1,6 +1,7 @@
 import React from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
-import { Reveal } from './Reveal';
+import { APPLE_SPRING, Reveal } from './Reveal';
 
 interface AdmissionsBannerSectionProps {
   onNavigateContact: () => void;
@@ -9,42 +10,48 @@ interface AdmissionsBannerSectionProps {
 export const AdmissionsBannerSection: React.FC<AdmissionsBannerSectionProps> = ({
   onNavigateContact,
 }) => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section
       id="admissions"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#00552B] text-white overflow-hidden"
+      className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#1D6F45] text-white"
     >
-      {/* Subtle architectural depth strictly within the official NSSE Emerald/Forest palette */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_#006B35_0%,_transparent_62%)] opacity-80"
-      />
-
-      <div className="relative max-w-5xl mx-auto text-center">
+      <div className="max-w-4xl mx-auto text-center">
         <Reveal>
-          <div className="inline-flex items-center justify-center liquid-glass-emerald rounded-xl px-4 py-2">
-            <span className="text-xs font-semibold tracking-widest uppercase text-[#8CCB20]">
-              Free Quality Education · Limited Seats &amp; Limited Time
-            </span>
-          </div>
+          <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#C2DA5E]">
+            Free Quality Education · Limited Seats &amp; Limited Time
+          </p>
+        </Reveal>
 
-          <h2 className="mt-6 font-display text-3xl sm:text-5xl lg:text-[3.2rem] font-semibold tracking-tight text-white leading-[1.1] [text-wrap:balance]">
+        <Reveal delay={0.08}>
+          <h2 className="mt-5 font-display text-3xl sm:text-5xl lg:text-[3.3rem] font-bold tracking-[-0.032em] leading-[1.08] text-white [text-wrap:balance]">
             Quality Education. Endless Possibilities. Zero Tuition Fee.
           </h2>
+        </Reveal>
 
-          <p className="mt-5 text-lg sm:text-xl font-medium text-white/90 max-w-2xl mx-auto leading-snug [text-wrap:balance]">
+        <Reveal delay={0.14}>
+          <p className="mt-5 text-lg sm:text-xl font-medium text-white/88 max-w-2xl mx-auto leading-snug [text-wrap:balance]">
             Admission is now open for a limited time. Limited seats are available.
           </p>
+        </Reveal>
 
+        <Reveal delay={0.2}>
           <div className="mt-9 flex justify-center">
-            <button
+            <motion.button
               type="button"
               onClick={onNavigateContact}
-              className="inline-flex items-center justify-center gap-2.5 min-h-[50px] px-8 py-3.5 rounded-xl bg-[#8CCB20] hover:bg-[#9AD82E] active:scale-[0.98] text-[#003D1F] text-[15px] font-semibold tracking-tight transition-all duration-200 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.35)] cursor-pointer whitespace-nowrap shrink-0"
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+              transition={APPLE_SPRING}
+              className="group inline-flex items-center justify-center gap-2 min-h-[52px] px-9 py-3.5 rounded-full bg-white hover:bg-[#F5F7F5] text-[#1C563B] text-[15px] font-semibold tracking-[-0.01em] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>Register Now</span>
-              <ArrowRight className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-            </button>
+              <ArrowRight
+                className="w-4 h-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5"
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+            </motion.button>
           </div>
         </Reveal>
       </div>

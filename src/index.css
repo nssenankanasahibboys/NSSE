@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Lora", Georgia, serif;
-  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
 
-  --color-nsse-forest: #006B35;
-  --color-nsse-emerald: #00552B;
-  --color-nsse-deep: #003D1F;
-  --color-nsse-lime: #8CCB20;
+  --color-nsse-deep: #1C563B;
+  --color-nsse-forest: #1D6F45;
+  --color-nsse-leaf: #609342;
+  --color-nsse-lime: #ACCE4A;
+  --color-nsse-chartreuse: #C2DA5E;
   --color-nsse-white: #FFFFFF;
-  --color-nsse-soft: #F8FAF7;
-  --color-nsse-charcoal: #202820;
+  --color-nsse-pearl: #F5F7F5;
+  --color-nsse-ink: #111813;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: #202820;
-    background-color: #F8FAF7;
+    color: #111813;
+    background-color: #FFFFFF;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FFFFFF;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -28,52 +35,71 @@
   }
 
   :focus-visible {
-    outline: 2px solid #006B35;
+    outline: 2px solid #1D6F45;
     outline-offset: 2px;
   }
 }
 
-/* Apple-inspired Liquid Glass surfaces */
-.liquid-glass {
-  background: rgba(255, 255, 255, 0.78);
+/* Crisp daylight Apple Liquid Glass navbar */
+.apple-glass-nav {
+  background: rgba(255, 255, 255, 0.80);
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(17, 24, 19, 0.08);
   box-shadow:
-    0 10px 32px -12px rgba(0, 61, 31, 0.10),
-    0 2px 8px -2px rgba(0, 0, 0, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 8px 30px -12px rgba(17, 24, 19, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-.liquid-glass-scrolled {
-  background: rgba(255, 255, 255, 0.88);
+.apple-glass-nav-scrolled {
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(26px) saturate(190%);
   -webkit-backdrop-filter: blur(26px) saturate(190%);
-  border: 1px solid rgba(0, 107, 53, 0.12);
+  border: 1px solid rgba(17, 24, 19, 0.10);
   box-shadow:
-    0 14px 36px -14px rgba(0, 61, 31, 0.14),
-    0 2px 10px -2px rgba(0, 0, 0, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 12px 32px -12px rgba(17, 24, 19, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
-.liquid-glass-emerald {
-  background: rgba(0, 85, 43, 0.56);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+/* Refined daylight card elevation */
+.apple-photo-frame {
+  border: 1px solid rgba(17, 24, 19, 0.08);
   box-shadow:
-    0 12px 32px -12px rgba(0, 20, 10, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    0 24px 60px -24px rgba(17, 24, 19, 0.12),
+    0 4px 14px -4px rgba(17, 24, 19, 0.05);
+  transition:
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.liquid-glass-overlay {
-  background: rgba(248, 250, 247, 0.86);
-  backdrop-filter: blur(20px) saturate(175%);
-  -webkit-backdrop-filter: blur(20px) saturate(175%);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow:
-    0 12px 28px -8px rgba(0, 32, 16, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+@media (hover: hover) and (pointer: fine) {
+  .apple-photo-frame:hover {
+    border-color: rgba(29, 111, 69, 0.22);
+    box-shadow:
+      0 30px 68px -26px rgba(17, 24, 19, 0.16),
+      0 8px 20px -6px rgba(17, 24, 19, 0.06);
+  }
+}
+
+.apple-bento-card {
+  border: 1px solid rgba(17, 24, 19, 0.07);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apple-bento-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(29, 111, 69, 0.20);
+    box-shadow: 0 20px 42px -22px rgba(17, 24, 19, 0.14);
+  }
+}
+
+/* Clean flat shadow for solid brand green surfaces */
+.nsse-green-surface {
+  box-shadow: 0 20px 48px -24px rgba(28, 86, 59, 0.28);
 }
 
 @media (prefers-reduced-motion: reduce) {

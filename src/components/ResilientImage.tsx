@@ -22,10 +22,10 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#F8FAF7] via-[#EDF4EC] to-[#DCEAD8] text-[#00552B] p-8 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#F5F7F5] text-[#1C563B] p-8 text-center ${className}`}
       >
-        <p className="font-display text-lg font-semibold tracking-tight text-[#006B35]">NSSE</p>
-        <p className="mt-1 text-sm font-medium text-[#00552B]">{fallbackLabel}</p>
+        <p className="font-display text-lg font-semibold tracking-tight text-[#1D6F45]">NSSE</p>
+        <p className="mt-1 text-sm font-medium text-[#1C563B]">{fallbackLabel}</p>
       </div>
     );
   }
